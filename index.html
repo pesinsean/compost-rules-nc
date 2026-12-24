@@ -1,60 +1,522 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Composting without a permit in NC</title>
-<meta name="description" content="Work out whether a North Carolina food composting site needs a state permit, and what it costs.">
-<meta name="claude:search" content="Interactive guide to North Carolina's food composting rules. Sliders for pounds of food a week, wood chips and weeks on site show whether a site needs a state permit, plus fees and distances. Pink first screen with a scale from 10 to 10,000 cubic yards.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#180b10);--ink:light-dark(#360a1a,#fbe9ee);--mut:light-dark(#6d4a56,#c9a4b0);--line:light-dark(#ecd6dc,#432430);--hero:light-dark(#ffb9cb,#561a2e);--ok:light-dark(#12684a,#66d6a6);--mid:light-dark(#a34d00,#ffb163);--big:light-dark(#a3123f,#ff86a6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,48px)}h1,h2{font-weight:700;line-height:1.14;margin:0;text-wrap:balance;letter-spacing:-.02em}h1{font-size:clamp(30px,4.7vw,52px);max-width:17em}h2{font-size:clamp(23px,2.8vw,32px)}
-p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-header{background:var(--hero);padding-block:clamp(30px,5vw,54px)}.kick{font-weight:600;margin-bottom:14px}.sub{font-size:clamp(17px,1.8vw,20px);margin-top:16px}
-section{padding-block:clamp(40px,5.5vw,70px)}section+section{border-top:1px solid var(--line)}
-.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}.st{display:grid;gap:16px;align-content:start}ul{margin:0;padding-left:21px;display:grid;gap:10px;max-width:68ch}
-label{display:flex;justify-content:space-between;gap:12px;font-weight:600}output{flex:none;font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--big);display:block}
-fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}.bs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
-button{font:600 15px Lexend,system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--mut);border-radius:8px;min-height:44px;padding:8px 10px;cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-svg{display:block;width:100%;height:130px}svg text{font:14px Lexend,sans-serif;fill:var(--mut)}
-.big{font-size:clamp(20px,2.4vw,27px);font-weight:700;line-height:1.3}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:14px;padding-block:11px;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:600}
-footer{background:light-dark(#360a1a,#0f060a);color:#fbe9ee;padding-block:40px}footer li,footer p{font-size:15px}
-@media(max-width:860px){.g,.two{grid-template-columns:minmax(0,1fr)}}
-</style></head><body>
-<header><div class="w"><p class="kick">North Carolina's food composting rules</p><h1>A small site can compost up to about 900 pounds of food a week without a state permit</h1>
-<p class="sub">That's if the compost is done in three months. If it takes six, the limit drops to about 450 pounds.</p></div></header>
-<main>
-<section><div class="w g"><div class="st"><h2>Check a site</h2>
-<div><label for="lb"><span>Food a week</span><output id="olb"></output></label><input type="range" id="lb" min="1.7" max="4.3" step="0.01"></div>
-<div><label for="br"><span>Wood chips or leaves per part of food</span><output id="obr"></output></label><input type="range" id="br" min="1" max="4" step="0.5"></div>
-<div><label for="wk"><span>Time until compost is finished</span><output id="owk"></output></label><input type="range" id="wk" min="3" max="26" step="1"></div>
-<fieldset><legend>Kind of food</legend><div class="bs" style="--n:2"><button type="button" data-k="food" data-v="prep">Kitchen scraps, no meat</button><button type="button" data-k="food" data-v="plate">Leftovers or meat</button></div></fieldset>
-<fieldset><legend>Size of the work area</legend><div class="bs" style="--n:3"><button type="button" data-k="acres" data-v="0.5">Under 1 acre</button><button type="button" data-k="acres" data-v="1.5">1 to 2 acres</button><button type="button" data-k="acres" data-v="2">2 or more</button></div></fieldset></div>
-<div class="st"><p class="big" id="say" aria-live="polite"></p><p id="why"></p><svg id="scale" role="img" aria-label="Scale of material on site: no permit up to 100 cubic yards, small permit up to 1,000, large permit above that"></svg>
-<dl><div><dt>State fees</dt><dd id="d1"></dd></div><div><dt>From the property line</dt><dd id="d2"></dd></div><div><dt>From other people's homes</dt><dd id="d3"></dd></div><div><dt>Time at 131°F or hotter</dt><dd id="d4"></dd></div><div><dt>Trained operator</dt><dd id="d5"></dd></div></dl></div></div></section>
-<section><div class="w two"><div class="st"><h2>No permit still means rules</h2><ul><li>The site must hold 100 cubic yards or less, not counting finished compost, on less than 1 acre.</li><li>Smells and dust can't leave the property, and the site can't attract insects or rodents.</li><li>Compost needs germ testing and records if it's given to the public or used in public areas.</li><li>Local rules still apply, including zoning.</li></ul></div>
-<div class="st"><h2>What to know about the estimate</h2><ul><li>Pounds become cubic yards using EPA's figure of 463 pounds per cubic yard of food. Wet or packed food can weigh much more.</li><li>It assumes nothing shrinks or settles. Real piles do, so a site may fit more than this.</li><li>It counts only unfinished compost. The 1,000-yard limit may count finished compost too.</li><li>The state measures what's on site, not pounds a week. Measure your piles before relying on this.</li><li>This is a planning aid, not legal advice. Ask the state's Solid Waste Section before you start.</li></ul></div></div></section>
-</main>
-<footer><div class="w two"><div class="st"><h2>About this project</h2><p>The idea grew out of a group project in a Duke course on sustainable operations (ENV 790) in spring 2026. Sean Pesin and Claude built this tool together afterward. It uses only public rules and data, and nothing from the class project is included.</p><p><a href="https://github.com/pesinsean/compost-rules-nc">Code on GitHub</a><br><a href="https://claude.ai/artifact/MwC8mziKsFpnYRso3mtHgP">Sean's energy portfolio</a></p></div>
-<div class="st"><h2>Sources</h2><ul><li>Permit limits: <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1402">15A NCAC 13B .1402</a></li><li>Distances: <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1404">15A NCAC 13B .1404</a></li><li>Heat and training: <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1406">15A NCAC 13B .1406</a></li><li>Fees: <a href="https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-295.8.html">G.S. 130A-295.8</a></li><li>Food weight: <a href="https://www.epa.gov/sites/production/files/2016-04/documents/volume_to_weight_conversion_factors_memorandum_04192016_508fnl.pdf">EPA, 2016</a></li><li>Mix of three parts to one: <a href="https://www.epa.gov/node/107597">EPA, Approaches to Composting</a></li><li>Three to six months: <a href="https://19january2017snapshot.epa.gov/sustainable-management-food/types-composting-and-understanding-process_.html">EPA, Types of Composting</a>, for aerated piles</li></ul><p>Rules checked December 24, 2026.</p></div></div></footer>
-<script src="compost.js"></script>
-<script>{
-const $=i=>document.getElementById(i),C=Compost;let s={lb:2.7,br:3,wk:13,food:'plate',acres:.5};
-const n0=v=>v.toLocaleString('en-US'),sig=v=>{const p=10**(Math.floor(Math.log10(v))-1);return Math.round(v/p)*p},money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0});
-const scale=r=>{const e=$('scale'),W=e.clientWidth;if(!W)return;e.setAttribute('viewBox',`0 0 ${W} 130`);const X=v=>Math.max(0,Math.min(1,(Math.log10(v)-1)/3))*W,y=52,sm=W<480;let o='';
-[[10,100,'--ok','No permit'],[100,1000,'--mid','Small permit'],[1000,10000,'--big','Large permit']].forEach(([a,b,c,l])=>{o+=`<rect x="${X(a)+1}" y="${y}" width="${X(b)-X(a)-2}" height="26" rx="4" style="fill:var(${c})"/><text x="${(X(a)+X(b))/2}" y="${y+48}" text-anchor="middle" style="fill:var(--ink);font-weight:600${sm?';font-size:13px':''}">${l}</text>`});
-o+=`<text x="${X(100)}" y="${y+70}" text-anchor="middle">100</text><text x="${X(1000)}" y="${y+70}" text-anchor="middle">1,000 cubic yards</text>`;
-const x=Math.max(5,Math.min(W-5,X(r.yards))),an=x<70?'start':x>W-70?'end':'middle',tx=an==='middle'?x:an==='start'?0:W;o+=`<line x1="${x}" x2="${x}" y1="28" y2="${y+34}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><text x="${tx}" y="18" text-anchor="${an}" style="fill:var(--ink);font-weight:700">${n0(Math.round(r.yards))} cubic yards</text>`;e.innerHTML=o};
-let last;const show=()=>{const lb=sig(10**s.lb),r=last=C.rules({lb,browns:s.br,weeks:s.wk,acres:s.acres,food:s.food});
-$('lb').value=s.lb;$('br').value=s.br;$('wk').value=s.wk;$('olb').textContent=n0(lb)+' lb';$('obr').textContent=s.br+(s.br===1?' part':' parts');$('owk').textContent=s.wk+' weeks';
-document.querySelectorAll('button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(s[b.dataset.k])===b.dataset.v));
-$('say').textContent={exempt:'No state permit needed.',small:'This site needs a small compost permit.',large:'This site needs a large compost permit.'}[r.path];
-const mx=n0(sig(C.maxPounds(100,s.br,s.wk)));$('why').textContent=r.path==='exempt'?`About ${Math.round(r.yards)} cubic yards would be on site at once. With this setup, the most you could take without a permit is about ${mx} pounds a week.`:r.yards<=100?`The pile is small enough, but the work area must be under 1 acre to skip the permit.`:`About ${n0(Math.round(r.yards))} cubic yards would be on site at once. ${s.acres<1?`To stay under 100, take about ${mx} pounds a week or less.`:`Skipping the permit takes 100 or less, on under 1 acre.`}`;
-$('d1').textContent=r.path==='exempt'?'None':`${money(r.applyFee)} to apply, then ${money(r.yearFee)} a year`;$('d2').textContent=r.propertyLine+' feet or more';$('d3').textContent=r.homes+' feet or more';$('d4').textContent=r.heatDays;$('d5').textContent=r.path==='exempt'&&r.training?'Ask the state':r.training?'Required':'Not required';scale(r);try{localStorage.setItem('cmp1',JSON.stringify(s))}catch{}};
-for(const k of['lb','br','wk'])$(k).addEventListener('input',e=>{s[k]=+e.target.value;show()});
-document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{s[b.dataset.k]=b.dataset.k==='acres'?+b.dataset.v:b.dataset.v;show()});
-const good=x=>x&&x.lb>=1.7&&x.lb<=4.3&&x.br>=1&&x.br<=4&&x.wk>=3&&x.wk<=26&&['prep','plate'].includes(x.food)&&[.5,1.5,2].includes(x.acres);
-const go=d=>{let x=good(d)?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('cmp1'))}catch{}if(good(x))s={lb:x.lb,br:x.br,wk:x.wk,food:x.food,acres:x.acres};show()},h=window.claude?.hot;h?.snapshot?.(()=>s);h?.ready?h.ready(go):go(h?.data);
-const ro=new ResizeObserver(()=>last&&scale(last));ro.observe($('scale'));
-}</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Composting without a permit in NC</title>
+    <meta
+      name="description"
+      content="Work out whether a North Carolina food composting site needs a state permit, and what it costs."
+    />
+    <meta
+      name="claude:search"
+      content="Interactive guide to North Carolina's food composting rules. Sliders for pounds of food a week, wood chips and weeks on site show whether a site needs a state permit, plus fees and distances. Pink first screen with a scale from 10 to 10,000 cubic yards."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #180b10);
+        --ink: light-dark(#360a1a, #fbe9ee);
+        --mut: light-dark(#6d4a56, #c9a4b0);
+        --line: light-dark(#ecd6dc, #432430);
+        --hero: light-dark(#ffb9cb, #561a2e);
+        --ok: light-dark(#12684a, #66d6a6);
+        --mid: light-dark(#a34d00, #ffb163);
+        --big: light-dark(#a3123f, #ff86a6);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Lexend,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .w {
+        max-width: 1200px;
+        margin: auto;
+        padding-inline: clamp(16px, 4vw, 48px);
+      }
+      h1,
+      h2 {
+        font-weight: 700;
+        line-height: 1.14;
+        margin: 0;
+        text-wrap: balance;
+        letter-spacing: -0.02em;
+      }
+      h1 {
+        font-size: clamp(30px, 4.7vw, 52px);
+        max-width: 17em;
+      }
+      h2 {
+        font-size: clamp(23px, 2.8vw, 32px);
+      }
+      p {
+        margin: 0;
+        max-width: 64ch;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ok);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--hero);
+        padding-block: clamp(30px, 5vw, 54px);
+      }
+      .kick {
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .sub {
+        font-size: clamp(17px, 1.8vw, 20px);
+        margin-top: 16px;
+      }
+      section {
+        padding-block: clamp(40px, 5.5vw, 70px);
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      .g {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(28px, 5vw, 64px);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 64px);
+      }
+      .st {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+      }
+      ul {
+        margin: 0;
+        padding-left: 21px;
+        display: grid;
+        gap: 10px;
+        max-width: 68ch;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 600;
+      }
+      output {
+        flex: none;
+        font-variant-numeric: tabular-nums;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        accent-color: var(--big);
+        display: block;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0;
+        margin-bottom: 8px;
+      }
+      .bs {
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+        gap: 8px;
+      }
+      button {
+        font:
+          600 15px Lexend,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: none;
+        border: 1.5px solid var(--mut);
+        border-radius: 8px;
+        min-height: 44px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--ink);
+      }
+      button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 130px;
+      }
+      svg text {
+        font:
+          14px Lexend,
+          sans-serif;
+        fill: var(--mut);
+      }
+      .big {
+        font-size: clamp(20px, 2.4vw, 27px);
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      dl {
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+      dl div {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+        gap: 14px;
+        padding-block: 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      dt {
+        color: var(--mut);
+      }
+      dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      footer {
+        background: light-dark(#360a1a, #0f060a);
+        color: #fbe9ee;
+        padding-block: 40px;
+      }
+      footer li,
+      footer p {
+        font-size: 15px;
+      }
+      @media (max-width: 860px) {
+        .g,
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="w">
+        <p class="kick">North Carolina's food composting rules</p>
+        <h1>A small site can compost up to about 900 pounds of food a week without a state permit</h1>
+        <p class="sub">
+          That's if the compost is done in three months. If it takes six, the limit drops to about 450 pounds.
+        </p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="w g">
+          <div class="st">
+            <h2>Check a site</h2>
+            <div>
+              <label for="lb"><span>Food a week</span><output id="olb"></output></label
+              ><input type="range" id="lb" min="1.7" max="4.3" step="0.01" />
+            </div>
+            <div>
+              <label for="br"
+                ><span>Wood chips or leaves per part of food</span><output id="obr"></output></label
+              ><input type="range" id="br" min="1" max="4" step="0.5" />
+            </div>
+            <div>
+              <label for="wk"><span>Time until compost is finished</span><output id="owk"></output></label
+              ><input type="range" id="wk" min="3" max="26" step="1" />
+            </div>
+            <fieldset>
+              <legend>Kind of food</legend>
+              <div class="bs" style="--n: 2">
+                <button type="button" data-k="food" data-v="prep">Kitchen scraps, no meat</button
+                ><button type="button" data-k="food" data-v="plate">Leftovers or meat</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Size of the work area</legend>
+              <div class="bs" style="--n: 3">
+                <button type="button" data-k="acres" data-v="0.5">Under 1 acre</button
+                ><button type="button" data-k="acres" data-v="1.5">1 to 2 acres</button
+                ><button type="button" data-k="acres" data-v="2">2 or more</button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="st">
+            <p class="big" id="say" aria-live="polite"></p>
+            <p id="why"></p>
+            <svg
+              id="scale"
+              role="img"
+              aria-label="Scale of material on site: no permit up to 100 cubic yards, small permit up to 1,000, large permit above that"
+            ></svg>
+            <dl>
+              <div>
+                <dt>State fees</dt>
+                <dd id="d1"></dd>
+              </div>
+              <div>
+                <dt>From the property line</dt>
+                <dd id="d2"></dd>
+              </div>
+              <div>
+                <dt>From other people's homes</dt>
+                <dd id="d3"></dd>
+              </div>
+              <div>
+                <dt>Time at 131°F or hotter</dt>
+                <dd id="d4"></dd>
+              </div>
+              <div>
+                <dt>Trained operator</dt>
+                <dd id="d5"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="w two">
+          <div class="st">
+            <h2>No permit still means rules</h2>
+            <ul>
+              <li>
+                The site must hold 100 cubic yards or less, not counting finished compost, on less than 1
+                acre.
+              </li>
+              <li>
+                Smells and dust can't leave the property, and the site can't attract insects or rodents.
+              </li>
+              <li>
+                Compost needs germ testing and records if it's given to the public or used in public areas.
+              </li>
+              <li>Local rules still apply, including zoning.</li>
+            </ul>
+          </div>
+          <div class="st">
+            <h2>What to know about the estimate</h2>
+            <ul>
+              <li>
+                Pounds become cubic yards using EPA's figure of 463 pounds per cubic yard of food. Wet or
+                packed food can weigh much more.
+              </li>
+              <li>It assumes nothing shrinks or settles. Real piles do, so a site may fit more than this.</li>
+              <li>It counts only unfinished compost. The 1,000-yard limit may count finished compost too.</li>
+              <li>
+                The state measures what's on site, not pounds a week. Measure your piles before relying on
+                this.
+              </li>
+              <li>
+                This is a planning aid, not legal advice. Ask the state's Solid Waste Section before you
+                start.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="w two">
+        <div class="st">
+          <h2>About this project</h2>
+          <p>
+            The idea grew out of a group project in a Duke course on sustainable operations (ENV 790) in
+            spring 2026. Sean Pesin and Claude built this tool together afterward. It uses only public rules
+            and data, and nothing from the class project is included.
+          </p>
+          <p>
+            <a href="https://github.com/pesinsean/compost-rules-nc">Code on GitHub</a><br /><a
+              href="https://claude.ai/artifact/MwC8mziKsFpnYRso3mtHgP"
+              >Sean's energy portfolio</a
+            >
+          </p>
+        </div>
+        <div class="st">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              Permit limits:
+              <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1402"
+                >15A NCAC 13B .1402</a
+              >
+            </li>
+            <li>
+              Distances:
+              <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1404"
+                >15A NCAC 13B .1404</a
+              >
+            </li>
+            <li>
+              Heat and training:
+              <a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-13B-1406"
+                >15A NCAC 13B .1406</a
+              >
+            </li>
+            <li>
+              Fees:
+              <a
+                href="https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-295.8.html"
+                >G.S. 130A-295.8</a
+              >
+            </li>
+            <li>
+              Food weight:
+              <a
+                href="https://www.epa.gov/sites/production/files/2016-04/documents/volume_to_weight_conversion_factors_memorandum_04192016_508fnl.pdf"
+                >EPA, 2016</a
+              >
+            </li>
+            <li>
+              Mix of three parts to one:
+              <a href="https://www.epa.gov/node/107597">EPA, Approaches to Composting</a>
+            </li>
+            <li>
+              Three to six months:
+              <a
+                href="https://19january2017snapshot.epa.gov/sustainable-management-food/types-composting-and-understanding-process_.html"
+                >EPA, Types of Composting</a
+              >, for aerated piles
+            </li>
+          </ul>
+          <p>Rules checked December 24, 2026.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="compost.js"></script>
+    <script>
+      {
+        const $ = (i) => document.getElementById(i),
+          C = Compost;
+        let s = { lb: 2.7, br: 3, wk: 13, food: 'plate', acres: 0.5 };
+        const n0 = (v) => v.toLocaleString('en-US'),
+          sig = (v) => {
+            const p = 10 ** (Math.floor(Math.log10(v)) - 1);
+            return Math.round(v / p) * p;
+          },
+          money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0 });
+        const scale = (r) => {
+          const e = $('scale'),
+            W = e.clientWidth;
+          if (!W) return;
+          e.setAttribute('viewBox', `0 0 ${W} 130`);
+          const X = (v) => Math.max(0, Math.min(1, (Math.log10(v) - 1) / 3)) * W,
+            y = 52,
+            sm = W < 480;
+          let o = '';
+          [
+            [10, 100, '--ok', 'No permit'],
+            [100, 1000, '--mid', 'Small permit'],
+            [1000, 10000, '--big', 'Large permit'],
+          ].forEach(([a, b, c, l]) => {
+            o += `<rect x="${X(a) + 1}" y="${y}" width="${X(b) - X(a) - 2}" height="26" rx="4" style="fill:var(${c})"/><text x="${(X(a) + X(b)) / 2}" y="${y + 48}" text-anchor="middle" style="fill:var(--ink);font-weight:600${sm ? ';font-size:13px' : ''}">${l}</text>`;
+          });
+          o += `<text x="${X(100)}" y="${y + 70}" text-anchor="middle">100</text><text x="${X(1000)}" y="${y + 70}" text-anchor="middle">1,000 cubic yards</text>`;
+          const x = Math.max(5, Math.min(W - 5, X(r.yards))),
+            an = x < 70 ? 'start' : x > W - 70 ? 'end' : 'middle',
+            tx = an === 'middle' ? x : an === 'start' ? 0 : W;
+          o += `<line x1="${x}" x2="${x}" y1="28" y2="${y + 34}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><text x="${tx}" y="18" text-anchor="${an}" style="fill:var(--ink);font-weight:700">${n0(Math.round(r.yards))} cubic yards</text>`;
+          e.innerHTML = o;
+        };
+        let last;
+        const show = () => {
+          const lb = sig(10 ** s.lb),
+            r = (last = C.rules({ lb, browns: s.br, weeks: s.wk, acres: s.acres, food: s.food }));
+          $('lb').value = s.lb;
+          $('br').value = s.br;
+          $('wk').value = s.wk;
+          $('olb').textContent = n0(lb) + ' lb';
+          $('obr').textContent = s.br + (s.br === 1 ? ' part' : ' parts');
+          $('owk').textContent = s.wk + ' weeks';
+          document
+            .querySelectorAll('button[data-k]')
+            .forEach((b) => b.setAttribute('aria-pressed', String(s[b.dataset.k]) === b.dataset.v));
+          $('say').textContent = {
+            exempt: 'No state permit needed.',
+            small: 'This site needs a small compost permit.',
+            large: 'This site needs a large compost permit.',
+          }[r.path];
+          const mx = n0(sig(C.maxPounds(100, s.br, s.wk)));
+          $('why').textContent =
+            r.path === 'exempt'
+              ? `About ${Math.round(r.yards)} cubic yards would be on site at once. With this setup, the most you could take without a permit is about ${mx} pounds a week.`
+              : r.yards <= 100
+                ? `The pile is small enough, but the work area must be under 1 acre to skip the permit.`
+                : `About ${n0(Math.round(r.yards))} cubic yards would be on site at once. ${s.acres < 1 ? `To stay under 100, take about ${mx} pounds a week or less.` : `Skipping the permit takes 100 or less, on under 1 acre.`}`;
+          $('d1').textContent =
+            r.path === 'exempt' ? 'None' : `${money(r.applyFee)} to apply, then ${money(r.yearFee)} a year`;
+          $('d2').textContent = r.propertyLine + ' feet or more';
+          $('d3').textContent = r.homes + ' feet or more';
+          $('d4').textContent = r.heatDays;
+          $('d5').textContent =
+            r.path === 'exempt' && r.training ? 'Ask the state' : r.training ? 'Required' : 'Not required';
+          scale(r);
+          try {
+            localStorage.setItem('cmp1', JSON.stringify(s));
+          } catch {}
+        };
+        for (const k of ['lb', 'br', 'wk'])
+          $(k).addEventListener('input', (e) => {
+            s[k] = +e.target.value;
+            show();
+          });
+        document.querySelectorAll('button[data-k]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              s[b.dataset.k] = b.dataset.k === 'acres' ? +b.dataset.v : b.dataset.v;
+              show();
+            }),
+        );
+        const good = (x) =>
+          x &&
+          x.lb >= 1.7 &&
+          x.lb <= 4.3 &&
+          x.br >= 1 &&
+          x.br <= 4 &&
+          x.wk >= 3 &&
+          x.wk <= 26 &&
+          ['prep', 'plate'].includes(x.food) &&
+          [0.5, 1.5, 2].includes(x.acres);
+        const go = (d) => {
+            let x = good(d) ? d : null;
+            if (!x)
+              try {
+                x = JSON.parse(localStorage.getItem('cmp1'));
+              } catch {}
+            if (good(x)) s = { lb: x.lb, br: x.br, wk: x.wk, food: x.food, acres: x.acres };
+            show();
+          },
+          h = window.claude?.hot;
+        h?.snapshot?.(() => s);
+        h?.ready ? h.ready(go) : go(h?.data);
+        const ro = new ResizeObserver(() => last && scale(last));
+        ro.observe($('scale'));
+      }
+    </script>
+  </body>
+</html>
