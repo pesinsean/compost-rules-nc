@@ -48,7 +48,7 @@ This is a planning aid, not legal advice. Rules checked December 24, 2026.
 - [G.S. 130A-295.8](https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-295.8.html), permit fees
 - [EPA volume-to-weight factors](https://www.epa.gov/sites/production/files/2016-04/documents/volume_to_weight_conversion_factors_memorandum_04192016_508fnl.pdf)
 
-The idea grew out of a group project in a Duke course on sustainable operations (ENV 790) in spring 2026. Sean Pesin and Claude built this tool together afterward. It uses only public rules and data, and nothing from the class project is included.
+The idea grew out of a group project in a Duke course on sustainable operations (ENV 790) in spring 2026. Sean Pesin and Claude built this together afterward. It uses only public rules and data, and nothing from the class project is included.
 
 ## License
 
