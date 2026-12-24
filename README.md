@@ -34,6 +34,8 @@ node tests/compost.test.js
 
 The tests need Node.js (CI uses version 22) and no packages.
 
+CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then `npm run lint`.
+
 ## Assumptions
 
 - Food weighs 463 pounds per cubic yard (EPA, 2016). Wet or packed food can weigh much more.
