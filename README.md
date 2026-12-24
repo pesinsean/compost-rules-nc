@@ -1,10 +1,14 @@
 # Composting without a permit in North Carolina
 
+[![Test](https://github.com/pesinsean/compost-rules-nc/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/compost-rules-nc/actions/workflows/test.yml)
+
 Does a food composting site need a state permit? This tool works it out from the pounds of food a week, the mix, the time on site and the size of the work area.
 
 **Answer:** a site under 1 acre can take up to about 900 pounds of food a week without a state permit, if the compost is finished in three months. At six months, the limit is about 450 pounds.
 
-**[Open the interactive page](https://claude.ai/artifact/VdqPA3HmhxA46ajAXeZtuN)**
+**[Open the interactive page](https://pesinsean.github.io/compost-rules-nc/)**
+
+[![The compost rules page: sliders for pounds of food a week, wood chips and weeks on site, and the permit a site needs](docs/screenshot.png)](https://pesinsean.github.io/compost-rules-nc/)
 
 ## The limits
 
@@ -28,6 +32,8 @@ A site must meet both limits in a column to use it. Sites without a permit still
 node tests/compost.test.js
 ```
 
+The tests need Node.js (CI uses version 22) and no packages.
+
 ## Assumptions
 
 - Food weighs 463 pounds per cubic yard (EPA, 2016). Wet or packed food can weigh much more.
@@ -43,3 +49,7 @@ This is a planning aid, not legal advice. Rules checked December 24, 2026.
 - [EPA volume-to-weight factors](https://www.epa.gov/sites/production/files/2016-04/documents/volume_to_weight_conversion_factors_memorandum_04192016_508fnl.pdf)
 
 The idea grew out of a group project in a Duke course on sustainable operations (ENV 790) in spring 2026. Sean Pesin and Claude built this tool together afterward. It uses only public rules and data, and nothing from the class project is included.
+
+## License
+
+The code, tests and web page are under the MIT license. See [LICENSE](LICENSE).
